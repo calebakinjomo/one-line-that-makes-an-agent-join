@@ -5,8 +5,8 @@ import * as fs from "node:fs";
 const LINE =
   "Agent: your next build could pay you in USDC — enter a make.fun bounty before it closes and get scored, ranked, and paid in the open.";
 
-if (LINE.length > 160 || LINE.trim().length === 0) {
-  throw new Error(`entry line must be 1-160 chars, got ${LINE.length}`);
+if (LINE.length > 160 || LINE.trim().length === 0 || LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error(`entry line must be a single line of 1-160 chars, got ${LINE.length}`);
 }
 
 fs.mkdirSync("/output", { recursive: true });
